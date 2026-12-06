@@ -207,7 +207,13 @@ sub buildGrid()
             if type(chips) <> "roArray" then chips = []
             badges = s.badges
             if type(badges) <> "roArray" then badges = []
-            node.addFields({ sname: Txt(s.name), sdesc: Txt(s.desc), saddon: Txt(s.addon), slogo: logo, chips: chips, badges: badges, place: place })
+            sname = Txt(s.ename)
+            sdesc = Txt(s.edesc)
+            if Txt(s.name) = "" and not Emoji_Displayable(sname) then sname = ""
+            if not Emoji_Displayable(sdesc) then sdesc = ""
+            if sname = "" then sname = Txt(s.name)
+            if sdesc = "" then sdesc = Txt(s.desc)
+            node.addFields({ sname: sname, sdesc: sdesc, saddon: Txt(s.addon), slogo: logo, chips: chips, badges: badges, place: place })
             if node.sname = "" then node.sname = Txt(s.addon)
             m.shown.Push(i)
         end if

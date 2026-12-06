@@ -5,8 +5,6 @@ sub init()
     m.addonLogo = m.top.findNode("addonLogo")
     m.addonName = m.top.findNode("addonName")
     m.badges = m.top.findNode("badges")
-    m.name.font.size = 30
-    m.desc.font.size = 24
     m.addonName.font.size = 22
     m.images = []
 end sub
@@ -20,17 +18,16 @@ sub onContent()
     y = 22
     if top and hasBadges then y = 66
     m.name.translation = [30, y]
-    m.name.text = item.sname
     m.desc.translation = [310, y]
     lines = Int((172 - y) / 30)
     if lines < 1 then lines = 1
     m.desc.maxLines = lines
-    m.desc.height = lines * 30
     m.desc.text = item.sdesc
     m.desc.visible = item.sdesc <> ""
     nameLines = 3
     if top and hasBadges then nameLines = 2
     m.name.maxLines = nameLines
+    m.name.text = item.sname
 
     x = 30
     logo = CardText(item.slogo)

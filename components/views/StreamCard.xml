@@ -12,8 +12,8 @@
     <script type="text/brightscript" uri="pkg:/components/views/StreamCard.brs" />
     <children>
         <Poster id="bg" width="1110" height="236" uri="pkg:/images/card.9.png" blendColor="0xFFFFFF14" />
-        <Label id="name" translation="[30,22]" width="250" wrap="true" maxLines="3" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
-        <Label id="desc" translation="[310,22]" width="770" wrap="true" maxLines="5" lineSpacing="2" font="font:SmallestSystemFont" color="0xC4C4CEFF" />
+        <EmojiText id="name" translation="[30,22]" width="250" maxLines="3" lineHeight="34" fontSize="30" bold="true" color="0xFFFFFFFF" />
+        <EmojiText id="desc" translation="[310,22]" width="770" maxLines="5" lineHeight="30" fontSize="24" color="0xC4C4CEFF" />
         <Poster id="addonLogo" width="34" height="34" loadWidth="68" loadHeight="68" loadDisplayMode="scaleToFit" />
         <Label id="addonName" height="34" vertAlign="center" font="font:SmallestSystemFont" color="0x9A9AAAFF" />
         <Group id="badges" />

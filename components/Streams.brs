@@ -3,6 +3,10 @@ function Stream_Build(s as object, url as string, addon as object, badgeRules as
     desc = Str_Lines(s.title)
     if desc = "" then desc = Str_Lines(s.description)
     if desc = "" then desc = Str_Lines(s.desc)
+    ename = Str_LinesEmoji(s.name)
+    edesc = Str_LinesEmoji(s.title)
+    if edesc = "" then edesc = Str_LinesEmoji(s.description)
+    if edesc = "" then edesc = Str_LinesEmoji(s.desc)
     headers = []
     binge = ""
     filename = ""
@@ -38,6 +42,8 @@ function Stream_Build(s as object, url as string, addon as object, badgeRules as
         headers: headers
         name: name
         desc: desc
+        ename: ename
+        edesc: edesc
         addon: addon.name
         logo: addon.logo
         order: addon.order
@@ -63,6 +69,19 @@ end function
 
 function Str_Lines(v as dynamic) as string
     text = Str_Glyphs(Str_Of(v))
+    if text = "" then return ""
+    re = CreateObject("roRegex", "\r\n?", "")
+    text = re.ReplaceAll(text, chr(10))
+    out = []
+    for each line in text.Split(chr(10))
+        t = line.Trim()
+        if t <> "" then out.Push(t)
+    end for
+    return out.Join(chr(10))
+end function
+
+function Str_LinesEmoji(v as dynamic) as string
+    text = Str_Of(v)
     if text = "" then return ""
     re = CreateObject("roRegex", "\r\n?", "")
     text = re.ReplaceAll(text, chr(10))

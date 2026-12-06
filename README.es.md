@@ -275,4 +275,5 @@ Los reportes de errores, problemas, ideas y sugerencias son muy bienvenidos. Abr
 - Mejoras de subtítulos, debrid y TorBox por [@BenedettiLucca](https://github.com/BenedettiLucca) ([PR #32](https://github.com/Esmequiinn/NuvioTVSmart-Roku/pull/32)).
 - Arreglo de catálogos en Descubrir por [@JoshRob297](https://github.com/JoshRob297) ([PR #33](https://github.com/Esmequiinn/NuvioTVSmart-Roku/pull/33)).
 - Arreglo del inicio que se volvía a cargar una y otra vez después de elegir un perfil por [@Tvpstone](https://github.com/Tvpstone) ([PR #42](https://github.com/Esmequiinn/NuvioTVSmart-Roku/pull/42)).
+- Gráficos de emoji de [Twemoji](https://github.com/jdecked/twemoji), con licencia [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Con licencia [GNU General Public License v3.0](LICENSE).

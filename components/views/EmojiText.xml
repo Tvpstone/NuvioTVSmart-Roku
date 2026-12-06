@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="EmojiText" extends="Group">
+    <interface>
+        <field id="text" type="string" onChange="onLayoutChange" />
+        <field id="width" type="float" value="400" onChange="onLayoutChange" />
+        <field id="maxLines" type="integer" value="3" onChange="onLayoutChange" />
+        <field id="lineHeight" type="float" value="30" onChange="onLayoutChange" />
+        <field id="fontSize" type="integer" value="24" onChange="onLayoutChange" />
+        <field id="bold" type="boolean" value="false" onChange="onLayoutChange" />
+        <field id="color" type="color" value="0xFFFFFFFF" onChange="onColorChange" />
+        <field id="emojiSize" type="integer" value="0" onChange="onLayoutChange" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/Util.brs" />
+    <script type="text/brightscript" uri="pkg:/components/Emoji.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/EmojiText.brs" />
+    <children />
+</component>

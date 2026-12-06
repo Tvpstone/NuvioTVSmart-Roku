@@ -98,6 +98,9 @@ sub applyRowSizes(rows as object)
     names = Bool_Of(St_Pref("posterLabels"), false)
     if root <> invalid
         cwLandscape = St_Pref("cwStyle") <> "poster"
+        if m.homeRows <> invalid
+            if rows.isSameNode(m.homeRows) then m.cwSizedLandscape = cwLandscape
+        end if
         for i = 0 to root.getChildCount() - 1
             row = root.getChild(i)
             shape = "poster"
@@ -461,16 +464,64 @@ sub refreshContinueRow_Run()
     at = 0
     first = root.getChild(0)
     if first <> invalid and first.id = "herocar" then at = 1
-    while root.getChildCount() > at and Cw_IsRow(root.getChild(at))
-        root.removeChildIndex(at)
-    end while
     rows = Content_ContinueRows()
-    for i = rows.Count() - 1 to 0 step -1
-        root.insertChild(rows[i], at)
-    end for
-    applyRowSizes(m.homeRows)
+    old = []
+    while at + old.Count() < root.getChildCount() and Cw_IsRow(root.getChild(at + old.Count()))
+        old.Push(root.getChild(at + old.Count()))
+    end while
+    sameIds = old.Count() = rows.Count()
+    if sameIds
+        for i = 0 to rows.Count() - 1
+            if old[i].id <> rows[i].id then sameIds = false
+        end for
+    end if
+    if sameIds
+        changed = []
+        for i = 0 to rows.Count() - 1
+            if Cw_RowSig(old[i]) <> Cw_RowSig(rows[i]) then changed.Push(i)
+        end for
+        if changed.Count() = 0
+            if Cw_StyleChanged() then applyRowSizes(m.homeRows)
+        else
+            for each i in changed
+                dst = old[i]
+                src = rows[i]
+                kids = src.getChildren(-1, 0)
+                src.removeChildrenIndex(kids.Count(), 0)
+                if dst.title <> src.title then dst.title = src.title
+                dst.removeChildrenIndex(dst.getChildCount(), 0)
+                dst.appendChildren(kids)
+            end for
+            if Cw_StyleChanged() then applyRowSizes(m.homeRows)
+        end if
+    else
+        for i = old.Count() - 1 to 0 step -1
+            root.removeChildIndex(at + i)
+        end for
+        for i = rows.Count() - 1 to 0 step -1
+            root.insertChild(rows[i], at)
+        end for
+        applyRowSizes(m.homeRows)
+    end if
     if root.getChildCount() > 0 and not m.emptyState.visible then m.homeRows.visible = true
 end sub
+
+function Cw_StyleChanged() as boolean
+    if m.cwSizedLandscape = invalid then return true
+    return (St_Pref("cwStyle") <> "poster") <> m.cwSizedLandscape
+end function
+
+function Cw_RowSig(row as object) as string
+    sig = row.title
+    for each it in row.getChildren(-1, 0)
+        w = "0"
+        if it.watched then w = "1"
+        nx = "0"
+        if it.cwNext then nx = "1"
+        sig = sig + "~" + it.metaId + "|" + it.videoId + "|" + it.title + "|" + it.HDPosterUrl + "|" + it.progress.ToStr() + "|" + it.badge + "|" + it.kicker + "|" + it.subtitle + "|" + it.episodeLabel + "|" + it.fallback + "|" + it.background + "|" + it.portrait + "|" + it.itemType + "|" + it.altIds + "|" + w + "|" + nx + "|" + it.released + "|" + it.cwSeason.ToStr() + "|" + it.cwEpisode.ToStr() + "|" + it.cwAt.ToStr()
+    end for
+    return sig
+end function
 
 function Cw_IsRow(row as dynamic) as boolean
     if row = invalid then return false
